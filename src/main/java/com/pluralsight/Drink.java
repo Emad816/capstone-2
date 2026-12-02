@@ -38,6 +38,8 @@ public class Drink extends Product{
 
         // Left-align the description in 30 spaces and right-align the price in 8,
         // so every price on the receipt lines up in the same column
+        // e.g (Drink - Medium Sprite x2            $5.00)
+
         return String.format("%-30s %8s",
                 "Drink - " + size + " " + flavor + " x" + getQuantity(), price);
     }
