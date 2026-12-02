@@ -57,4 +57,19 @@ public class Topping {
         }
         return price;
     }
+
+    public String getReceiptText(String pizzaSize) {
+
+        // Format the price first so the $ stays attached to the number
+        String price = String.format("$%.2f", getPrice(pizzaSize));   // "$2.25"
+
+        // Left-align the description in 35 spaces and right-align the price in 8,
+        // so every price on the receipt lines up in the same column
+        // e.g.   Pepperoni (extra)                 $4.50
+        String text = String.format("  %-33s %8s", name, price);
+        if (extra) {
+            text = String.format("  %-33s %8s", name + " (extra)", price);
+        }
+        return text;
+    }
 }

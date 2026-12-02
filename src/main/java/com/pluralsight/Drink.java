@@ -36,11 +36,11 @@ public class Drink extends Product{
         // Format the price first so the $ stays attached to the number
         String price = String.format("$%.2f", getPrice());   // "$5.00"
 
-        // Left-align the description in 30 spaces and right-align the price in 8,
+        // Left-align the description in 35 spaces and right-align the price in 8,
         // so every price on the receipt lines up in the same column
-        // e.g (Drink - Medium Sprite x2            $5.00)
+        // e.g. (Drink - Medium Sprite x2            $5.00)
 
-        return String.format("%-30s %8s",
+        return String.format("%-35s %8s",
                 "Drink - " + size + " " + flavor + " x" + getQuantity(), price);
     }
 }
