@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+// A single topping on a pizza. Not a Product, because toppings can't be ordered alone.
 public class Topping {
     private String name;
     private String type;
@@ -19,6 +20,7 @@ public class Topping {
         return extra;
     }
 
+    // Calculate Meat and Cheese toppings, anything else (free/regular)
     public double getPrice(String pizzaSize) {
         double price = 0;
         double extraPrice = 0;
@@ -49,6 +51,7 @@ public class Topping {
             }
         }
 
+        // "Extra" is charged on top of the base topping price
         if(extra){
             price = price + extraPrice;
         }

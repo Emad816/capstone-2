@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+// Base class for everything a customer can add to an order (Pizza, Drink, GarlicKnots).
 public abstract class Product implements Receiptable {
 
     private int quantity;
@@ -16,5 +17,7 @@ public abstract class Product implements Receiptable {
         this.quantity = quantity;
     }
 
+    // Each product calculates its own price differently, so subclasses must define it.
+    // This lets Order total any product without knowing what type it is.
     public abstract double getPrice();
 }
