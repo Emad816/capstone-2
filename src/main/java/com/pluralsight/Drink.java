@@ -10,14 +10,6 @@ public class Drink extends Product{
         this.flavor = flavor;
     }
 
-    public String getSize() {
-        return size;
-    }
-
-    public String getFlavor() {
-        return flavor;
-    }
-
     // Price depends only on size; flavor is for the receipt.
     @Override
     public double getPrice() {
