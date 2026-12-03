@@ -20,30 +20,6 @@ public class Pizza extends Product{
         this.toppings = new ArrayList<>();
     }
 
-    public String getCrust() {
-        return crust;
-    }
-
-    public String getSize() {
-        return size;
-    }
-
-    public ArrayList<Topping> getToppings() {
-        return toppings;
-    }
-
-    public ArrayList<String> getSauces() {
-        return sauces;
-    }
-
-    public boolean isStuffed() {
-        return stuffed;
-    }
-
-    public ArrayList<String> getSides() {
-        return sides;
-    }
-
     public void addTopping(Topping topping){
         this.toppings.add(topping);
     }
@@ -128,7 +104,7 @@ public class Pizza extends Product{
         receipt.append(basePriceText);
 
         // Pizza-Total
-        String totalPrice = String.format("$%.2f", getPrice());   // "$26.50"
+        String totalPrice = String.format("$%.2f", getPrice());   // "$23.25"
         String totalPriceText = String.format("%-35s %8s\n", "Pizza Total", totalPrice);
         receipt.append(totalPriceText);
 
