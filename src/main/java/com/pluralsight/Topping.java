@@ -12,14 +12,6 @@ public class Topping {
         this.extra = extra;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public boolean isExtra() {
-        return extra;
-    }
-
     // Calculate Meat and Cheese toppings, anything else (free/regular)
     public double getPrice(String pizzaSize) {
         double price = 0;
