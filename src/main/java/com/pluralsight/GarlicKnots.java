@@ -20,7 +20,7 @@ public class GarlicKnots extends Product {
         // so every price on the receipt lines up in the same column
         // e.g. (Garlic Knots x1                     $1.50)
 
-        return String.format("%-35s %8s",
+        return String.format("%-35s %8s\n",
                 "Garlic Knots x" + getQuantity(), price);
     }
 }

@@ -56,11 +56,23 @@ public class Pizza extends Product{
         this.sides.add(side);
     }
 
+    public double getBasePrice() {
+        double basePrice = 0.00;
+        switch (size) {
+            case "personal 8\"" -> basePrice = 8.50;
+            case "medium 12\"" -> basePrice = 12.00;
+            case "large 16\"" -> basePrice = 16.50;
+        }
+        return basePrice;
+    }
+
     @Override
     public double getPrice() {
-        double price = 0;
-
-        return price;
+        double price = getBasePrice();
+        for (Topping topping : toppings) {
+            price += topping.getPrice(size);
+        }
+        return price * getQuantity();
     }
 
     @Override
@@ -89,24 +101,37 @@ public class Pizza extends Product{
         receipt.append(toppingText);
 
         // Body-Sauces
-        StringBuilder saucesText = new StringBuilder();
-        saucesText.append("  Sauce: \n");
-        for (String sauce : sauces) {
-            saucesText.append("   ").append(sauce).append("\n");
-        }
+        if (!sauces.isEmpty()) {
+            StringBuilder saucesText = new StringBuilder();
+            saucesText.append("  Sauce: \n");
+            for (String sauce : sauces) {
+                saucesText.append("   ").append(sauce).append("\n");
+            }
 
-        receipt.append(saucesText);
+            receipt.append(saucesText);
+        }
 
         // Body-sides
-        StringBuilder sidesText = new StringBuilder();
-        sidesText.append("  Sides: \n");
-        for (String side : sides) {
-            sidesText.append("   ").append(side).append("\n");
+        if (!sides.isEmpty()) {
+            StringBuilder sidesText = new StringBuilder();
+            sidesText.append("  Sides: \n");
+            for (String side : sides) {
+                sidesText.append("   ").append(side).append("\n");
+            }
+
+            receipt.append(sidesText);
         }
 
-        //
+        // Base-price
+        String basePrice = String.format("$%.2f", getBasePrice());   // "$16.50"
+        String basePriceText = String.format("%-35s %8s\n", "Base price", basePrice);
+        receipt.append(basePriceText);
 
-        receipt.append(sidesText);
+        // Pizza-Total
+        String totalPrice = String.format("$%.2f", getPrice());   // "$26.50"
+        String totalPriceText = String.format("%-35s %8s\n", "Pizza Total", totalPrice);
+        receipt.append(totalPriceText);
+
         return receipt.toString();
     }
 }

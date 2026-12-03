@@ -40,7 +40,7 @@ public class Drink extends Product{
         // so every price on the receipt lines up in the same column
         // e.g. (Drink - Medium Sprite x2            $5.00)
 
-        return String.format("%-35s %8s",
+        return String.format("%-35s %8s\n",
                 "Drink - " + size + " " + flavor + " x" + getQuantity(), price);
     }
 }
