@@ -9,7 +9,8 @@ public class Order implements Receiptable{
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private String customerName;
     private ArrayList<Product> items;
-    private LocalDateTime orderDateTime;
+    private LocalDateTime orderDateTime = LocalDateTime.now();
+    private String orderStatus = "Open";
 
 
     public Order(String customerName) {
@@ -41,6 +42,7 @@ public class Order implements Receiptable{
     // Stamps the time once the order is placed, not when it's started
     public void completeOrder(){
         orderDateTime = LocalDateTime.now();
+        orderStatus = "Complete";
     }
 
     @Override
@@ -64,8 +66,13 @@ public class Order implements Receiptable{
         orderReceipt.append("--------------------------------------------\n");
         orderReceipt.append(String.format("%-35s %8s\n", "TOTAL",totalPriceText));
         orderReceipt.append("============================================\n");
-        orderReceipt.append("          Thank you for your order!         \n");
-        orderReceipt.append("============================================\n");
+
+        // Don't print these lines in running screen
+        if (orderStatus.equals("Complete")) {
+            orderReceipt.append("          Thank you for your order!         \n");
+            orderReceipt.append("============================================\n");
+        }
+
         return orderReceipt.toString();
     }
 }
