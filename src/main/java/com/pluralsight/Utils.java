@@ -10,7 +10,7 @@ public class Utils {
     private static final DateTimeFormatter FILE_NAME_FORMATTER =
             DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
-    //Cant creat objects
+    //Can't create objects
     private Utils() {
     }
 
