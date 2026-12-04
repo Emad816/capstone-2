@@ -62,11 +62,19 @@ public class UserInterface {
                 case "1" -> addPizza();
                 case "2" -> addDrink();
                 case "3" -> addGarlicKnots();
-                case "4" -> checkout();
+                case "4" -> {
+                    checkout();
+                    if (order == null) {
+                        exit = true;
+                    }
+                }
                 case "0" -> {
                     order = null;
                     System.out.println("Order Cancelled.");
                     exit = true;
+                }
+                default -> {
+                    System.out.println("Invalid choice, try again.");
                 }
             }
         }
@@ -381,4 +389,35 @@ public class UserInterface {
         System.out.println("Garlic knots added to your order!");
     }
 
+    private void checkout() {
+
+        // Case customer pressed checkout before adding any items
+        if (order.getItems().isEmpty()) {
+            System.out.println("\nYour order is empty. Add something first.");
+            return;                               // order still exists → stay on order screen
+        }
+
+        System.out.println(order.getReceiptText());
+
+        while (true) {
+            System.out.print("""
+                [1] Confirm
+                [0] Cancel
+                Enter your choice:\s""");
+            switch (scanner.nextLine().trim()) {
+                case "1" -> {
+                    order.completeOrder();
+                    System.out.println("Order confirmed! Thank you.");
+                    order = null;                 // order finished
+                    return;
+                }
+                case "0" -> {
+                    System.out.println("Order cancelled.");
+                    order = null;                 // order deleted
+                    return;
+                }
+                default -> System.out.println("Invalid choice, try again.");
+            }
+        }
+    }
 }
