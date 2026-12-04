@@ -48,6 +48,38 @@ I built the app from the smallest pieces up, so each class has one job and Order
 - **Single responsibility:** Topping prices toppings, Pizza builds a pizza, Order holds the items and the total, Utils saves the receipt file, and UserInterface handles the screens.
 - **Easy to extend:** Adding a new product only means writing a new class. Order doesn't change.
 
+## Interesting Code
+
+The piece I'm most proud of is how `Order` calculates its total in `Order.java`:
+
+```java
+public double getTotalPrice() {
+    double totalPrice = 0;
+    for (Product product : items) {
+        totalPrice += product.getPrice();
+    }
+    return totalPrice;
+}
+```
+
+`Order` keeps one list of `Product`, which holds pizzas, drinks, and garlic knots together. This loop calls `getPrice()` on each item, and each product answers in its own way:
+
+- a **Pizza** adds its base price to the price of each topping for its size
+- a **Drink** uses its size
+- **Garlic Knots** are a flat price
+
+The same method call gives different behavior depending on the object. That's **polymorphism**. `Order` never checks whether an item is a pizza or a drink.
+
+The receipt works the same way. `Order` prints the header and the total, and in between it just asks every product for its own receipt text:
+
+```java
+for (Product product : items) {
+    orderReceipt.append(product.getReceiptText()).append("\n");
+}
+```
+
+Because of this, adding a new product, like a salad, only means writing a `Salad` class that extends `Product`. `Order` wouldn't change at all.
+
 ## How to Run
 
 ### Option 1: IntelliJ IDEA
