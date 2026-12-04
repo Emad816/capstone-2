@@ -408,12 +408,14 @@ public class UserInterface {
             switch (scanner.nextLine().trim()) {
                 case "1" -> {
                     order.completeOrder();
-                    System.out.println("Order confirmed! Thank you.");
+                    // Saves receipt to receipt folder
+                    Utils.saveReceipt(order);
+                    System.out.println("Order confirmed! Thank you.\n");
                     order = null;                 // order finished
                     return;
                 }
                 case "0" -> {
-                    System.out.println("Order cancelled.");
+                    System.out.println("Order cancelled.\n");
                     order = null;                 // order deleted
                     return;
                 }
