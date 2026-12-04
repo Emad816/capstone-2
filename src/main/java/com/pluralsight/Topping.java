@@ -18,26 +18,26 @@ public class Topping {
         double extraPrice = 0;
 
         if (type.equals("Meats")) {
-            if (pizzaSize.equals("personal 8\"")) {
+            if (pizzaSize.equals("Personal 8\"")) {
                 price = 1.00;
                 extraPrice = 0.50;
-            } else if (pizzaSize.equals("medium 12\"")) {
+            } else if (pizzaSize.equals("Medium 12\"")) {
                 price = 2.00;
                 extraPrice = 1.00;
-            } else if (pizzaSize.equals("large 16\"")) {
+            } else if (pizzaSize.equals("Large 16\"")) {
                 price = 3.00;
                 extraPrice = 1.50;
             }
         }
 
         if (type.equals("Cheese")) {
-            if (pizzaSize.equals("personal 8\"")) {
+            if (pizzaSize.equals("Personal 8\"")) {
                 price = 0.75;
                 extraPrice = 0.30;
-            } else if (pizzaSize.equals("medium 12\"")) {
+            } else if (pizzaSize.equals("Medium 12\"")) {
                 price = 1.50;
                 extraPrice = 0.60;
-            } else if (pizzaSize.equals("large 16\"")) {
+            } else if (pizzaSize.equals("Large 16\"")) {
                 price = 2.25;
                 extraPrice = 0.90;
             }

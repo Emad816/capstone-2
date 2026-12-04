@@ -10,14 +10,18 @@ public class Pizza extends Product{
     private boolean stuffed;
     private ArrayList<String> sides;
 
-    public Pizza(int quantity, String crust, String size, boolean stuffed) {
+    public Pizza(int quantity, String crust, String size) {
         super(quantity);
         this.crust = crust;
         this.size = size;
-        this.stuffed = stuffed;
+        this.stuffed = false;
         this.sauces = new ArrayList<>();
         this.sides = new ArrayList<>();
         this.toppings = new ArrayList<>();
+    }
+
+    public void setStuffed(boolean stuffed) {
+        this.stuffed = stuffed;
     }
 
     public void addTopping(Topping topping){
@@ -35,9 +39,9 @@ public class Pizza extends Product{
     public double getBasePrice() {
         double basePrice = 0.00;
         switch (size) {
-            case "personal 8\"" -> basePrice = 8.50;
-            case "medium 12\"" -> basePrice = 12.00;
-            case "large 16\"" -> basePrice = 16.50;
+            case "Personal 8\"" -> basePrice = 8.50;
+            case "Medium 12\"" -> basePrice = 12.00;
+            case "Large 16\"" -> basePrice = 16.50;
         }
         return basePrice;
     }
@@ -58,11 +62,11 @@ public class Pizza extends Product{
 
         // Header line for pizza
         // e.g. Pizza - Large 16" - Thin crust
-        String headerLine = "Pizza - " + size + " - " + crust;
+        String headerLine = "Pizza - " + size + " - " + crust +  " x" + getQuantity();
 
         // e.g. Pizza - Large 16" - Thin crust (Stuffed)
         if (stuffed) {
-            headerLine = "Pizza - " + size + " - " + crust + " (Stuffed)";
+            headerLine = "Pizza - " + size + " - " + crust + " (Stuffed) x" + getQuantity();
         }
 
         receipt.append(headerLine).append("\n");
