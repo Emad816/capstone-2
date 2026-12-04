@@ -392,9 +392,10 @@ public class UserInterface {
     private void checkout() {
 
         // Case customer pressed checkout before adding any items
+        // If a customer places an order with 0 pizzas, they must purchase garlic knots or a drink.
         if (order.getItems().isEmpty()) {
-            System.out.println("\nYour order is empty. Add something first.");
-            return;                               // order still exists → stay on order screen
+            System.out.println("\nPlease add at least a pizza, drink, or garlic knots before checking out.");
+            return;                               // order still exists go back to order screen
         }
 
         System.out.println(order.getReceiptText());
