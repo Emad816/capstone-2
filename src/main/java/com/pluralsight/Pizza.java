@@ -62,11 +62,11 @@ public class Pizza extends Product{
 
         // Header line for pizza
         // e.g. Pizza - Large 16" - Thin crust
-        String headerLine = "Pizza - " + size + " - " + crust;
+        String headerLine = "Pizza - " + size + " - " + crust +  " x" + getQuantity();
 
         // e.g. Pizza - Large 16" - Thin crust (Stuffed)
         if (stuffed) {
-            headerLine = "Pizza - " + size + " - " + crust + " (Stuffed)";
+            headerLine = "Pizza - " + size + " - " + crust + " (Stuffed) x" + getQuantity();
         }
 
         receipt.append(headerLine).append("\n");
