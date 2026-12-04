@@ -310,4 +310,61 @@ public class UserInterface {
             pizza.addSide(name);
         }
     }
+
+    private void addDrink() {
+        System.out.print("""
+            
+            ============================================
+                             Add a Drink
+            ============================================
+            """);
+        String size = chooseDrinkSize();
+        String flavor = chooseDrinkFlavor();
+        order.addItem(new Drink(1, size, flavor));
+        System.out.println("Drink added to your order!");
+    }
+
+    private String chooseDrinkSize() {
+        while (true) {
+            System.out.print("""
+                Select your drink size:
+                [1] Small   - $2.00
+                [2] Medium  - $2.50
+                [3] Large   - $3.00
+                Enter your choice:\s""");
+            String answer = scanner.nextLine().trim();
+            switch (answer) {
+                case "1" -> { return "Small"; }
+                case "2" -> { return "Medium"; }
+                case "3" -> { return "Large"; }
+                default -> {
+                    System.out.println("Invalid choice, try again.");
+                }
+            }
+        }
+    }
+
+    private String chooseDrinkFlavor() {
+        while (true) {
+            System.out.print("""
+                Select your flavor:
+                [1] Coke
+                [2] Sprite
+                [3] Fanta
+                [4] Lemonade
+                [5] Iced Tea
+                Enter your choice:\s""");
+            String answer = scanner.nextLine().trim();
+            switch (answer) {
+                case "1" -> { return "Coke"; }
+                case "2" -> { return "Sprite"; }
+                case "3" -> { return "Fanta"; }
+                case "4" -> { return "Lemonade"; }
+                case "5" -> { return "Iced Tea"; }
+                default -> {
+                    System.out.println("Invalid choice, try again.");
+                }
+            }
+        }
+    }
 }
