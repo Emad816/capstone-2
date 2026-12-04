@@ -48,7 +48,7 @@ public class UserInterface {
     private void orderScreen() {
         boolean exit = false;
         while (!exit) {
-            order.getReceiptText();
+            System.out.println(order.getReceiptText());
             System.out.print("""
                     
                     1) Add Pizza
@@ -373,5 +373,12 @@ public class UserInterface {
         }
     }
 
+    private void addGarlicKnots() {
+        GarlicKnots knots = new GarlicKnots(1);
+        System.out.print("Qty: ");
+        knots.setQuantity(Integer.parseInt(scanner.nextLine().trim()));
+        order.addItem(knots);
+        System.out.println("Garlic knots added to your order!");
+    }
 
 }
