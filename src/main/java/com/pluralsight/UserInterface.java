@@ -86,6 +86,8 @@ public class UserInterface {
         chooseSides(pizza);
         System.out.print("Stuffed crust?  [1] Yes  [0] No: ");
         pizza.setStuffed(scanner.nextLine().trim().equals("1"));
+        System.out.print("Qty: ");
+        pizza.setQuantity(Integer.parseInt(scanner.nextLine().trim()));
         order.addItem(pizza);
         System.out.println("Pizza added to your order!");
 
@@ -320,7 +322,10 @@ public class UserInterface {
             """);
         String size = chooseDrinkSize();
         String flavor = chooseDrinkFlavor();
-        order.addItem(new Drink(1, size, flavor));
+        Drink drink = new Drink(1, size, flavor);
+        System.out.print("Qty: ");
+        drink.setQuantity(Integer.parseInt(scanner.nextLine().trim()));
+        order.addItem(drink);
         System.out.println("Drink added to your order!");
     }
 
@@ -367,4 +372,6 @@ public class UserInterface {
             }
         }
     }
+
+
 }
