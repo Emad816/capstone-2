@@ -10,14 +10,18 @@ public class Pizza extends Product{
     private boolean stuffed;
     private ArrayList<String> sides;
 
-    public Pizza(int quantity, String crust, String size, boolean stuffed) {
+    public Pizza(int quantity, String crust, String size) {
         super(quantity);
         this.crust = crust;
         this.size = size;
-        this.stuffed = stuffed;
+        this.stuffed = false;
         this.sauces = new ArrayList<>();
         this.sides = new ArrayList<>();
         this.toppings = new ArrayList<>();
+    }
+
+    public void setStuffed(boolean stuffed) {
+        this.stuffed = stuffed;
     }
 
     public void addTopping(Topping topping){
