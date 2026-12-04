@@ -39,9 +39,9 @@ public class Pizza extends Product{
     public double getBasePrice() {
         double basePrice = 0.00;
         switch (size) {
-            case "personal 8\"" -> basePrice = 8.50;
-            case "medium 12\"" -> basePrice = 12.00;
-            case "large 16\"" -> basePrice = 16.50;
+            case "Personal 8\"" -> basePrice = 8.50;
+            case "Medium 12\"" -> basePrice = 12.00;
+            case "Large 16\"" -> basePrice = 16.50;
         }
         return basePrice;
     }
