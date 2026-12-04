@@ -1,0 +1,30 @@
+============================================
+                PIZZA-licious               
+============================================
+Order Date: 2026-12-04 04:34:38
+Customer:   Emad Alhanoun
+--------------------------------------------
+
+Pizza - Large 16" - Regular (Stuffed) x2
+  Chicken (extra)                      $4.50
+  Mozzarella (extra)                   $3.15
+  Goat Cheese                          $2.25
+  Feta                                 $2.25
+  Mushrooms                            $0.00
+  Bell Peppers                         $0.00
+  Olives                               $0.00
+  Sauce: 
+   Alfredo
+   BBQ
+  Sides: 
+   Red Pepper
+Base price                            $16.50
+Pizza Total                           $57.30
+
+Drink - Large Coke x4                 $12.00
+
+--------------------------------------------
+TOTAL                                 $69.30
+============================================
+          Thank you for your order!         
+============================================
